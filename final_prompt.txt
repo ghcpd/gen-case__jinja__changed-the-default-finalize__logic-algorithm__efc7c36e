@@ -1,0 +1,54 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/jinja
+- Local repo: /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-sonnet-4.6_vjhsoen0/repo  (read & edit files here)
+- Docker container: bugbash-1162eab1  (test here, repo mounted at /repo)
+
+## Problem Statement
+**Templates rendering `none` keyword as blank after upgrade**
+
+Hi, I recently upgraded Jinja2 and I'm seeing unexpected behavior with how None values are displayed in my templates.
+
+I have several templates that use the `none` keyword, like `Value: {{ none }}`, and they used to show "Value: None" in the rendered output. After the upgrade, these now render as just "Value: " — completely blank.
+
+This is breaking a reporting tool we built where "None" in the output serves as a visual marker that a configuration parameter hasn't been set yet. Now those fields just show up empty, and our users are confused because they think the data is missing or that the report failed to generate properly.
+
+I've double-checked that it's not an issue with my template variables or context — even a minimal template with just `{{ none }}` produces empty output now.
+
+Could this be related to a new version of a dependency or some change in defaults? I haven't changed anything in my code, just upgraded the package.
+
+Environment:
+- Python 3.12 on Ubuntu
+- Fresh pip install of latest Jinja2
+
+Any help would be appreciated. Is there a way to get the previous behavior back?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-1162eab1 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-sonnet-4.6_vjhsoen0/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-1162eab1 bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-sonnet-4.6_vjhsoen0/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-sonnet-4.6_vjhsoen0/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-1162eab1 bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-sonnet-4.6_vjhsoen0/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
