@@ -1409,20 +1409,7 @@ class CodeGenerator(NodeVisitor):
 
         finalize: t.Callable[..., t.Any] | None
 
-        # Build a default finalize that respects the none_string policy.
-        # When the policy is set to a non-empty string, None values are
-        # rendered as that string.  When empty (the default), None is
-        # rendered as an empty string instead of the Python repr "None".
-        none_string = self.environment.policies.get(
-            "compiler.none_string", ""
-        )
-
-        def _policy_finalize(value: t.Any) -> t.Any:
-            if value is None:
-                return none_string
-            return str(value)
-
-        default = _policy_finalize
+        default = self._default_finalize
         finalize = default
         src = None
 

@@ -1,0 +1,399 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4a6caa8f-7b32-4505-9b37-b78e8833da12`  
+> - **Started:** 4/23/2026, 1:43:13 AM  
+> - **Duration:** 42s  
+> - **Exported:** 4/23/2026, 1:43:55 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_71a8de4e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_71a8de4e.txt.**
+
+/tmp/prompt_71a8de4e.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo  (read & edit files here)
+8. - Docker container: bugbash-cbf2d25e  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. **Templates rendering `none` keyword as blank after upgrade**
+12. 
+13. Hi, I recently upgraded Jinja2 and I'm seeing unexpected behavior with how None values are displayed in my templates.
+14. 
+15. I have several templates that use the `none` keyword, like `Value: {{ none }}`, and they used to show "Value: None" in the rendered output. After the upgrade, these now render as just "Value: " — completely blank.
+16. 
+17. This is breaking a reporting tool we built where "None" in the output serves as a visual marker that a configuration parameter hasn't been set yet. Now those fields just show up empty, and our users are confused because they think the data is missing or that the report failed to generate properly.
+18. 
+19. I've double-checked that it's not an issue with my template variables or context — even a minimal template with just `{{ none }}` produces empty output now.
+20. 
+21. Could this be related to a new version of a dependency or some change in defaults? I haven't changed anything in my code, just upgraded the package.
+22. 
+23. Environment:
+24. - Python 3.12 on Ubuntu
+25. - Fresh pip install of latest Jinja2
+26. 
+27. Any help would be appreciated. Is there a way to get the previous behavior back?
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-cbf2d25e bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-cbf2d25e bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-cbf2d25e bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src**
+
+"finalize" (/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src)
+
+<details>
+<summary>54 matches</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:56:    def _default_finalize(value: t.Any) -> t.Any:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:63:        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:73:        return finalize.const(const)  # type: ignore
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:76:        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:78:        if finalize.src is not None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:79:            self.write(finalize.src)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:82:        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/nativetypes.py:84:        if finalize.src is not None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:218:        `finalize`
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:312:        finalize: t.Callable[..., t.Any] | None = None,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:348:        self.finalize = finalize
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:404:        finalize: t.Callable[..., t.Any] | None = missing,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:1183:        finalize: t.Callable[..., t.Any] | None = None,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/environment.py:1204:            finalize,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1385:    def _default_finalize(value: t.Any) -> t.Any:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1386:        """The default finalize function if the environment isn't
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1392:    _finalize: _FinalizeInfo | None = None
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1394:    def _make_finalize(self) -> _FinalizeInfo:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1395:        """Build the finalize function to be used on constants and at
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1401:            A function to finalize constant data at compile time.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1407:        if self._finalize is not None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1408:            return self._finalize
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1410:        finalize: t.Callable[..., t.Any] | None
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1412:        # Build a default finalize that respects the none_string policy.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1420:        def _policy_finalize(value: t.Any) -> t.Any:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1425:        default = _policy_finalize
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1426:        finalize = default
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1429:        if self.environment.finalize:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1430:            src = "environment.finalize("
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1431:            env_finalize = self.environment.finalize
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1437:                _PassArg.from_obj(env_finalize)  # type: ignore
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1439:            finalize = None
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1443:                def finalize(value: t.Any) -> t.Any:  # noqa: F811
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1444:                    return default(env_finalize(value))
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1451:                    def finalize(value: t.Any) -> t.Any:  # noqa: F811
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1452:                        return default(env_finalize(self.environment, value))
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1454:        self._finalize = self._FinalizeInfo(finalize, src)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1455:        return self._finalize
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1465:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1468:        convert it to constant, finalized data at compile time.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1479:        # Template data doesn't go through finalize.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1483:        return finalize.const(const)  # type: ignore
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1486:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1498:        if finalize.src is not None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1499:            self.write(finalize.src)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1502:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1509:        if finalize.src is not None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1522:        finalize = self._make_finalize()
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1531:                    # If the finalize function requires runtime context,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1533:                    finalize.const
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1535:                    # finalized anyway.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1540:                const = self._output_child_to_const(child, frame, finalize)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1577:                self._output_child_pre(item, frame, finalize)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py:1579:                self._output_child_post(item, frame, finalize)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo && git log --oneline -10
+
+```
+08d0328 (HEAD -> main) Buggy baseline (mutation applied)
+f70eb0e Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py (lines 1380-1460)
+
+<details>
+<summary>81 lines</summary>
+
+```
+1380.     class _FinalizeInfo(t.NamedTuple):
+1381.         const: t.Callable[..., str] | None
+1382.         src: str | None
+1383. 
+1384.     @staticmethod
+1385.     def _default_finalize(value: t.Any) -> t.Any:
+1386.         """The default finalize function if the environment isn't
+1387.         configured with one. Or, if the environment has one, this is
+1388.         called on that function's output for constants.
+1389.         """
+1390.         return str(value)
+1391. 
+1392.     _finalize: _FinalizeInfo | None = None
+1393. 
+1394.     def _make_finalize(self) -> _FinalizeInfo:
+1395.         """Build the finalize function to be used on constants and at
+1396.         runtime. Cached so it's only created once for all output nodes.
+1397. 
+1398.         Returns a ``namedtuple`` with the following attributes:
+1399. 
+1400.         ``const``
+1401.             A function to finalize constant data at compile time.
+1402. 
+1403.         ``src``
+1404.             Source code to output around nodes to be evaluated at
+1405.             runtime.
+1406.         """
+1407.         if self._finalize is not None:
+1408.             return self._finalize
+1409. 
+1410.         finalize: t.Callable[..., t.Any] | None
+1411. 
+1412.         # Build a default finalize that respects the none_string policy.
+1413.         # When the policy is set to a non-empty string, None values are
+1414.         # rendered as that string.  When empty (the default), None is
+1415.         # rendered as an empty string instead of the Python repr "None".
+1416.         none_string = self.environment.policies.get(
+1417.             "compiler.none_string", ""
+1418.         )
+1419. 
+1420.         def _policy_finalize(value: t.Any) -> t.Any:
+1421.             if value is None:
+1422.                 return none_string
+1423.             return str(value)
+1424. 
+1425.         default = _policy_finalize
+1426.         finalize = default
+1427.         src = None
+1428. 
+1429.         if self.environment.finalize:
+1430.             src = "environment.finalize("
+1431.             env_finalize = self.environment.finalize
+1432.             pass_arg = {
+1433.                 _PassArg.context: "context",
+1434.                 _PassArg.eval_context: "context.eval_ctx",
+1435.                 _PassArg.environment: "environment",
+1436.             }.get(
+1437.                 _PassArg.from_obj(env_finalize)  # type: ignore
+1438.             )
+1439.             finalize = None
+1440. 
+1441.             if pass_arg is None:
+1442. 
+1443.                 def finalize(value: t.Any) -> t.Any:  # noqa: F811
+1444.                     return default(env_finalize(value))
+1445. 
+1446.             else:
+1447.                 src = f"{src}{pass_arg}, "
+1448. 
+1449.                 if pass_arg == "environment":
+1450. 
+1451.                     def finalize(value: t.Any) -> t.Any:  # noqa: F811
+1452.                         return default(env_finalize(self.environment, value))
+1453. 
+1454.         self._finalize = self._FinalizeInfo(finalize, src)
+1455.         return self._finalize
+1456. 
+1457.     def _output_const_repr(self, group: t.Iterable[t.Any]) -> str:
+1458.         """Given a group of constant values converted from ``Output``
+1459.         child nodes, produce a string to write to the template module
+1460.         source.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+Found the bug. The `_make_finalize` method uses a `_policy_finalize` that converts `None` to empty string by default (line 1417: `"""`), overriding `_default_finalize` which correctly uses `str(value)` → `"None"`.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py
+
+```
+File /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo/src/jinja2/compiler.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `bash`
+
+**Run tests**
+
+$ docker exec bugbash-cbf2d25e bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs" 2>&1
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_lexnparse.py::TestSyntax::test_const PASSED
+tests/test_lexnparse.py::TestSyntax::test_constant_casing PASSED
+
+============================== 2 passed in 0.12s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_claude-opus-4.6_jzs4dcak/repo && git diff
+
+<details>
+<summary>24 lines</summary>
+
+```diff
+diff --git a/src/jinja2/compiler.py b/src/jinja2/compiler.py
+index 55214d5..61d9bb9 100644
+--- a/src/jinja2/compiler.py
++++ b/src/jinja2/compiler.py
+@@ -1409,20 +1409,7 @@ class CodeGenerator(NodeVisitor):
+ 
+         finalize: t.Callable[..., t.Any] | None
+ 
+-        # Build a default finalize that respects the none_string policy.
+-        # When the policy is set to a non-empty string, None values are
+-        # rendered as that string.  When empty (the default), None is
+-        # rendered as an empty string instead of the Python repr "None".
+-        none_string = self.environment.policies.get(
+-            "compiler.none_string", ""
+-        )
+-
+-        def _policy_finalize(value: t.Any) -> t.Any:
+-            if value is None:
+-                return none_string
+-            return str(value)
+-
+-        default = _policy_finalize
++        default = self._default_finalize
+         finalize = default
+         src = None
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+**Fix:** Removed the buggy `_policy_finalize` function that was replacing `None` with an empty string `""` by default. Restored usage of `_default_finalize` which correctly converts values via `str()`, rendering `None` as the string `"None"`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
