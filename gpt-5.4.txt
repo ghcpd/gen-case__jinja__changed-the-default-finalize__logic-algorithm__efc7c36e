@@ -1,0 +1,1348 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `11f9beaa-b9b7-4b0b-8143-e9abe7f48414`  
+> - **Started:** 4/23/2026, 1:43:13 AM  
+> - **Duration:** 1m 15s  
+> - **Exported:** 4/23/2026, 1:44:28 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_b28c7aa1.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and a quick repo snapshot first so I can execute it directly.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_b28c7aa1.txt.**
+
+/tmp/prompt_b28c7aa1.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo  (read & edit files here)
+8. - Docker container: bugbash-e023b46b  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. **Templates rendering `none` keyword as blank after upgrade**
+12. 
+13. Hi, I recently upgraded Jinja2 and I'm seeing unexpected behavior with how None values are displayed in my templates.
+14. 
+15. I have several templates that use the `none` keyword, like `Value: {{ none }}`, and they used to show "Value: None" in the rendered output. After the upgrade, these now render as just "Value: " — completely blank.
+16. 
+17. This is breaking a reporting tool we built where "None" in the output serves as a visual marker that a configuration parameter hasn't been set yet. Now those fields just show up empty, and our users are confused because they think the data is missing or that the report failed to generate properly.
+18. 
+19. I've double-checked that it's not an issue with my template variables or context — even a minimal template with just `{{ none }}` produces empty output now.
+20. 
+21. Could this be related to a new version of a dependency or some change in defaults? I haven't changed anything in my code, just upgraded the package.
+22. 
+23. Environment:
+24. - Python 3.12 on Ubuntu
+25. - Fresh pip install of latest Jinja2
+26. 
+27. Any help would be appreciated. Is there a way to get the previous behavior back?
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-e023b46b bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-e023b46b bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-e023b46b bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### 💬 Copilot
+
+I found the bug report: the regression is specifically about `{{ none }}` rendering blank. I’m tracing the constant/rendering path in `src/` to find where `None` started going through finalization.
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "finalize|None|none|const|constant",
+  "path": "/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (179.2 KB). Saved to: /tmp/copilot-tool-output-1776908606349-uedayk.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/bccache.py:30:        def set(self, key: str, value: bytes, timeout: int | None = None) -> None: ...
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/bccache.py:53:    def __init__(self, environment: "Environment", key: str, checksum: str) -> None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__lo
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo
+
+<details>
+<summary>25 matches</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/nativetypes.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/visitor.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/utils.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/async_utils.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/idtracking.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/tests.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/lexer.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/runtime.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/_identifier.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/bccache.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/loaders.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/sandbox.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/meta.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/__init__.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/constants.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/parser.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/filters.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/nodes.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/ext.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/exceptions.py
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/debug.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "finalize",
+  "path": "/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2",
+  "glob": "compiler.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (25.1 KB). Saved to: /tmp/copilot-tool-output-1776908612197-qyhz21.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1382-        src: str | None
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1383-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1384-    @staticmethod
+/tmp/bugbash_gen-case__jinja__changed-the-default
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "none\\b|None",
+  "path": "/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2",
+  "glob": "{parser.py,nodes.py,constants.py,optimizer.py,compiler.py}",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 2,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (202.1 KB). Saved to: /tmp/copilot-tool-output-1776908612193-pywjem.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py-26-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py-27-class Optimizer(NodeTransformer):
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py:28:    def __init__(self, environment: "Environment | None") ->
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py (lines 1380-1515)
+
+<details>
+<summary>136 lines</summary>
+
+```
+1380.     class _FinalizeInfo(t.NamedTuple):
+1381.         const: t.Callable[..., str] | None
+1382.         src: str | None
+1383. 
+1384.     @staticmethod
+1385.     def _default_finalize(value: t.Any) -> t.Any:
+1386.         """The default finalize function if the environment isn't
+1387.         configured with one. Or, if the environment has one, this is
+1388.         called on that function's output for constants.
+1389.         """
+1390.         return str(value)
+1391. 
+1392.     _finalize: _FinalizeInfo | None = None
+1393. 
+1394.     def _make_finalize(self) -> _FinalizeInfo:
+1395.         """Build the finalize function to be used on constants and at
+1396.         runtime. Cached so it's only created once for all output nodes.
+1397. 
+1398.         Returns a ``namedtuple`` with the following attributes:
+1399. 
+1400.         ``const``
+1401.             A function to finalize constant data at compile time.
+1402. 
+1403.         ``src``
+1404.             Source code to output around nodes to be evaluated at
+1405.             runtime.
+1406.         """
+1407.         if self._finalize is not None:
+1408.             return self._finalize
+1409. 
+1410.         finalize: t.Callable[..., t.Any] | None
+1411. 
+1412.         # Build a default finalize that respects the none_string policy.
+1413.         # When the policy is set to a non-empty string, None values are
+1414.         # rendered as that string.  When empty (the default), None is
+1415.         # rendered as an empty string instead of the Python repr "None".
+1416.         none_string = self.environment.policies.get(
+1417.             "compiler.none_string", ""
+1418.         )
+1419. 
+1420.         def _policy_finalize(value: t.Any) -> t.Any:
+1421.             if value is None:
+1422.                 return none_string
+1423.             return str(value)
+1424. 
+1425.         default = _policy_finalize
+1426.         finalize = default
+1427.         src = None
+1428. 
+1429.         if self.environment.finalize:
+1430.             src = "environment.finalize("
+1431.             env_finalize = self.environment.finalize
+1432.             pass_arg = {
+1433.                 _PassArg.context: "context",
+1434.                 _PassArg.eval_context: "context.eval_ctx",
+1435.                 _PassArg.environment: "environment",
+1436.             }.get(
+1437.                 _PassArg.from_obj(env_finalize)  # type: ignore
+1438.             )
+1439.             finalize = None
+1440. 
+1441.             if pass_arg is None:
+1442. 
+1443.                 def finalize(value: t.Any) -> t.Any:  # noqa: F811
+1444.                     return default(env_finalize(value))
+1445. 
+1446.             else:
+1447.                 src = f"{src}{pass_arg}, "
+1448. 
+1449.                 if pass_arg == "environment":
+1450. 
+1451.                     def finalize(value: t.Any) -> t.Any:  # noqa: F811
+1452.                         return default(env_finalize(self.environment, value))
+1453. 
+1454.         self._finalize = self._FinalizeInfo(finalize, src)
+1455.         return self._finalize
+1456. 
+1457.     def _output_const_repr(self, group: t.Iterable[t.Any]) -> str:
+1458.         """Given a group of constant values converted from ``Output``
+1459.         child nodes, produce a string to write to the template module
+1460.         source.
+1461.         """
+1462.         return repr(concat(group))
+1463. 
+1464.     def _output_child_to_const(
+1465.         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+1466.     ) -> str:
+1467.         """Try to optimize a child of an ``Output`` node by trying to
+1468.         convert it to constant, finalized data at compile time.
+1469. 
+1470.         If :exc:`Impossible` is raised, the node is not constant and
+1471.         will be evaluated at runtime. Any other exception will also be
+1472.         evaluated at runtime for easier debugging.
+1473.         """
+1474.         const = node.as_const(frame.eval_ctx)
+1475. 
+1476.         if frame.eval_ctx.autoescape:
+1477.             const = escape(const)
+1478. 
+1479.         # Template data doesn't go through finalize.
+1480.         if isinstance(node, nodes.TemplateData):
+1481.             return str(const)
+1482. 
+1483.         return finalize.const(const)  # type: ignore
+1484. 
+1485.     def _output_child_pre(
+1486.         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+1487.     ) -> None:
+1488.         """Output extra source code before visiting a child of an
+1489.         ``Output`` node.
+1490.         """
+1491.         if frame.eval_ctx.volatile:
+1492.             self.write("(escape if context.eval_ctx.autoescape else str)(")
+1493.         elif frame.eval_ctx.autoescape:
+1494.             self.write("escape(")
+1495.         else:
+1496.             self.write("str(")
+1497. 
+1498.         if finalize.src is not None:
+1499.             self.write(finalize.src)
+1500. 
+1501.     def _output_child_post(
+1502.         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+1503.     ) -> None:
+1504.         """Output extra source code after visiting a child of an
+1505.         ``Output`` node.
+1506.         """
+1507.         self.write(")")
+1508. 
+1509.         if finalize.src is not None:
+1510.             self.write(")")
+1511. 
+1512.     def visit_Output(self, node: nodes.Output, frame: Frame) -> None:
+1513.         # If an extends is active, don't render outside a block.
+1514.         if frame.require_output_check:
+1515.             # A top-level extends is known to exist at compile time.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py (lines 1620-1725)
+
+<details>
+<summary>106 lines</summary>
+
+```
+1620.         self.pop_assign_tracking(frame)
+1621. 
+1622.     def visit_AssignBlock(self, node: nodes.AssignBlock, frame: Frame) -> None:
+1623.         self.push_assign_tracking()
+1624.         block_frame = frame.inner()
+1625.         # This is a special case.  Since a set block always captures we
+1626.         # will disable output checks.  This way one can use set blocks
+1627.         # toplevel even in extended templates.
+1628.         block_frame.require_output_check = False
+1629.         block_frame.symbols.analyze_node(node)
+1630.         self.enter_frame(block_frame)
+1631.         self.buffer(block_frame)
+1632.         self.blockvisit(node.body, block_frame)
+1633.         self.newline(node)
+1634.         self.visit(node.target, frame)
+1635.         self.write(" = (Markup if context.eval_ctx.autoescape else identity)(")
+1636.         if node.filter is not None:
+1637.             self.visit_Filter(node.filter, block_frame)
+1638.         else:
+1639.             self.write(f"concat({block_frame.buffer})")
+1640.         self.write(")")
+1641.         self.pop_assign_tracking(frame)
+1642.         self.leave_frame(block_frame)
+1643. 
+1644.     # -- Expression Visitors
+1645. 
+1646.     def visit_Name(self, node: nodes.Name, frame: Frame) -> None:
+1647.         if node.ctx == "store" and (
+1648.             frame.toplevel or frame.loop_frame or frame.block_frame
+1649.         ):
+1650.             if self._assign_stack:
+1651.                 self._assign_stack[-1].add(node.name)
+1652.         ref = frame.symbols.ref(node.name)
+1653. 
+1654.         # If we are looking up a variable we might have to deal with the
+1655.         # case where it's undefined.  We can skip that case if the load
+1656.         # instruction indicates a parameter which are always defined.
+1657.         if node.ctx == "load":
+1658.             load = frame.symbols.find_load(ref)
+1659.             if not (
+1660.                 load is not None
+1661.                 and load[0] == VAR_LOAD_PARAMETER
+1662.                 and not self.parameter_is_undeclared(ref)
+1663.             ):
+1664.                 self.write(
+1665.                     f"(undefined(name={node.name!r}) if {ref} is missing else {ref})"
+1666.                 )
+1667.                 return
+1668. 
+1669.         self.write(ref)
+1670. 
+1671.     def visit_NSRef(self, node: nodes.NSRef, frame: Frame) -> None:
+1672.         # NSRef is a dotted assignment target a.b=c, but uses a[b]=c internally.
+1673.         # visit_Assign emits code to validate that each ref is to a Namespace
+1674.         # object only. That can't be emitted here as the ref could be in the
+1675.         # middle of a tuple assignment.
+1676.         ref = frame.symbols.ref(node.name)
+1677.         self.writeline(f"{ref}[{node.attr!r}]")
+1678. 
+1679.     def visit_Const(self, node: nodes.Const, frame: Frame) -> None:
+1680.         val = node.as_const(frame.eval_ctx)
+1681.         if isinstance(val, float):
+1682.             self.write(str(val))
+1683.         else:
+1684.             self.write(repr(val))
+1685. 
+1686.     def visit_TemplateData(self, node: nodes.TemplateData, frame: Frame) -> None:
+1687.         try:
+1688.             self.write(repr(node.as_const(frame.eval_ctx)))
+1689.         except nodes.Impossible:
+1690.             self.write(
+1691.                 f"(Markup if context.eval_ctx.autoescape else identity)({node.data!r})"
+1692.             )
+1693. 
+1694.     def visit_Tuple(self, node: nodes.Tuple, frame: Frame) -> None:
+1695.         self.write("(")
+1696.         idx = -1
+1697.         for idx, item in enumerate(node.items):
+1698.             if idx:
+1699.                 self.write(", ")
+1700.             self.visit(item, frame)
+1701.         self.write(",)" if idx == 0 else ")")
+1702. 
+1703.     def visit_List(self, node: nodes.List, frame: Frame) -> None:
+1704.         self.write("[")
+1705.         for idx, item in enumerate(node.items):
+1706.             if idx:
+1707.                 self.write(", ")
+1708.             self.visit(item, frame)
+1709.         self.write("]")
+1710. 
+1711.     def visit_Dict(self, node: nodes.Dict, frame: Frame) -> None:
+1712.         self.write("{")
+1713.         for idx, item in enumerate(node.items):
+1714.             if idx:
+1715.                 self.write(", ")
+1716.             self.visit(item.key, frame)
+1717.             self.write(": ")
+1718.             self.visit(item.value, frame)
+1719.         self.write("}")
+1720. 
+1721.     visit_Add = _make_binop("+")
+1722.     visit_Sub = _make_binop("-")
+1723.     visit_Mul = _make_binop("*")
+1724.     visit_Div = _make_binop("/")
+1725.     visit_FloorDiv = _make_binop("//")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/optimizer.py (lines 1-220)
+
+<details>
+<summary>49 lines</summary>
+
+```
+1. """The optimizer tries to constant fold expressions and modify the AST
+2. in place so that it should be faster to evaluate.
+3. 
+4. Because the AST does not contain all the scoping information and the
+5. compiler has to find that out, we cannot do all the optimizations we
+6. want. For example, loop unrolling doesn't work because unrolled loops
+7. would have a different scope. The solution would be a second syntax tree
+8. that stored the scoping rules.
+9. """
+10. 
+11. import typing as t
+12. 
+13. from . import nodes
+14. from .visitor import NodeTransformer
+15. 
+16. if t.TYPE_CHECKING:
+17.     from .environment import Environment
+18. 
+19. 
+20. def optimize(node: nodes.Node, environment: "Environment") -> nodes.Node:
+21.     """The context hint can be used to perform an static optimization
+22.     based on the context given."""
+23.     optimizer = Optimizer(environment)
+24.     return t.cast(nodes.Node, optimizer.visit(node))
+25. 
+26. 
+27. class Optimizer(NodeTransformer):
+28.     def __init__(self, environment: "Environment | None") -> None:
+29.         self.environment = environment
+30. 
+31.     def generic_visit(
+32.         self, node: nodes.Node, *args: t.Any, **kwargs: t.Any
+33.     ) -> nodes.Node:
+34.         node = super().generic_visit(node, *args, **kwargs)
+35. 
+36.         # Do constant folding. Some other nodes besides Expr have
+37.         # as_const, but folding them causes errors later on.
+38.         if isinstance(node, nodes.Expr):
+39.             try:
+40.                 return nodes.Const.from_untrusted(
+41.                     node.as_const(args[0] if args else None),
+42.                     lineno=node.lineno,
+43.                     environment=self.environment,
+44.                 )
+45.             except nodes.Impossible:
+46.                 pass
+47. 
+48.         return node
+49.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/nodes.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/nodes.py (lines 560-700)
+
+<details>
+<summary>141 lines</summary>
+
+```
+560.     name: str
+561.     attr: str
+562. 
+563.     def can_assign(self) -> bool:
+564.         # We don't need any special checks here; NSRef assignments have a
+565.         # runtime check to ensure the target is a namespace object which will
+566.         # have been checked already as it is created using a normal assignment
+567.         # which goes through a `Name` node.
+568.         return True
+569. 
+570. 
+571. class Literal(Expr):
+572.     """Baseclass for literals."""
+573. 
+574.     abstract = True
+575. 
+576. 
+577. class Const(Literal):
+578.     """All constant values.  The parser will return this node for simple
+579.     constants such as ``42`` or ``"foo"`` but it can be used to store more
+580.     complex values such as lists too.  Only constants with a safe
+581.     representation (objects where ``eval(repr(x)) == x`` is true).
+582.     """
+583. 
+584.     fields = ("value",)
+585.     value: t.Any
+586. 
+587.     def as_const(self, eval_ctx: EvalContext | None = None) -> t.Any:
+588.         return self.value
+589. 
+590.     @classmethod
+591.     def from_untrusted(
+592.         cls,
+593.         value: t.Any,
+594.         lineno: int | None = None,
+595.         environment: "Environment | None" = None,
+596.     ) -> "Const":
+597.         """Return a const object if the value is representable as
+598.         constant value in the generated code, otherwise it will raise
+599.         an `Impossible` exception.
+600.         """
+601.         from .compiler import has_safe_repr
+602. 
+603.         if not has_safe_repr(value):
+604.             raise Impossible()
+605.         return cls(value, lineno=lineno, environment=environment)
+606. 
+607. 
+608. class TemplateData(Literal):
+609.     """A constant template string."""
+610. 
+611.     fields = ("data",)
+612.     data: str
+613. 
+614.     def as_const(self, eval_ctx: EvalContext | None = None) -> str:
+615.         eval_ctx = get_eval_context(self, eval_ctx)
+616.         if eval_ctx.volatile:
+617.             raise Impossible()
+618.         if eval_ctx.autoescape:
+619.             return Markup(self.data)
+620.         return self.data
+621. 
+622. 
+623. class Tuple(Literal):
+624.     """For loop unpacking and some other things like multiple arguments
+625.     for subscripts.  Like for :class:`Name` `ctx` specifies if the tuple
+626.     is used for loading the names or storing.
+627.     """
+628. 
+629.     fields = ("items", "ctx")
+630.     items: list[Expr]
+631.     ctx: str
+632. 
+633.     def as_const(self, eval_ctx: EvalContext | None = None) -> tuple[t.Any, ...]:
+634.         eval_ctx = get_eval_context(self, eval_ctx)
+635.         return tuple(x.as_const(eval_ctx) for x in self.items)
+636. 
+637.     def can_assign(self) -> bool:
+638.         for item in self.items:
+639.             if not item.can_assign():
+640.                 return False
+641.         return True
+642. 
+643. 
+644. class List(Literal):
+645.     """Any list literal such as ``[1, 2, 3]``"""
+646. 
+647.     fields = ("items",)
+648.     items: list[Expr]
+649. 
+650.     def as_const(self, eval_ctx: EvalContext | None = None) -> list[t.Any]:
+651.         eval_ctx = get_eval_context(self, eval_ctx)
+652.         return [x.as_const(eval_ctx) for x in self.items]
+653. 
+654. 
+655. class Dict(Literal):
+656.     """Any dict literal such as ``{1: 2, 3: 4}``.  The items must be a list of
+657.     :class:`Pair` nodes.
+658.     """
+659. 
+660.     fields = ("items",)
+661.     items: list["Pair"]
+662. 
+663.     def as_const(self, eval_ctx: EvalContext | None = None) -> dict[t.Any, t.Any]:
+664.         eval_ctx = get_eval_context(self, eval_ctx)
+665.         return dict(x.as_const(eval_ctx) for x in self.items)
+666. 
+667. 
+668. class Pair(Helper):
+669.     """A key, value pair for dicts."""
+670. 
+671.     fields = ("key", "value")
+672.     key: Expr
+673.     value: Expr
+674. 
+675.     def as_const(self, eval_ctx: EvalContext | None = None) -> tuple[t.Any, t.Any]:
+676.         eval_ctx = get_eval_context(self, eval_ctx)
+677.         return self.key.as_const(eval_ctx), self.value.as_const(eval_ctx)
+678. 
+679. 
+680. class Keyword(Helper):
+681.     """A key, value pair for keyword arguments where key is a string."""
+682. 
+683.     fields = ("key", "value")
+684.     key: str
+685.     value: Expr
+686. 
+687.     def as_const(self, eval_ctx: EvalContext | None = None) -> tuple[str, t.Any]:
+688.         eval_ctx = get_eval_context(self, eval_ctx)
+689.         return self.key, self.value.as_const(eval_ctx)
+690. 
+691. 
+692. class CondExpr(Expr):
+693.     """A conditional expression (inline if expression).  (``{{
+694.     foo if bar else baz }}``)
+695.     """
+696. 
+697.     fields = ("test", "expr1", "expr2")
+698.     test: Expr
+699.     expr1: Expr
+700.     expr2: Expr | None
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### 💬 Copilot
+
+The regression is in `compiler.py`: the default finalize path was changed to special-case `None` into an empty string before both compile-time and runtime output. That turns the literal `none` constant into blank output, which matches the report exactly.
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "compiler\\.none_string|none_string|policies",
+  "path": "/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2",
+  "output_mode": "content",
+  "glob": "{defaults.py,environment.py,compiler.py}",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>37 lines</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-359-        self.bytecode_cache = bytecode_cache
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-360-        self.auto_reload = auto_reload
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-361-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py:362:        # configurable policies
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py:363:        self.policies = DEFAULT_POLICIES.copy()
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-364-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-365-        # load extensions
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py-366-        self.extensions = load_extensions(self, extensions)
+--
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1409-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1410-        finalize: t.Callable[..., t.Any] | None
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1411-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py:1412:        # Build a default finalize that respects the none_string policy.
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1413-        # When the policy is set to a non-empty string, None values are
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1414-        # rendered as that string.  When empty (the default), None is
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1415-        # rendered as an empty string instead of the Python repr "None".
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py:1416:        none_string = self.environment.policies.get(
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py:1417:            "compiler.none_string", ""
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1418-        )
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1419-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1420-        def _policy_finalize(value: t.Any) -> t.Any:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1421-            if value is None:
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py:1422:                return none_string
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1423-            return str(value)
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1424-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py-1425-        default = _policy_finalize
+--
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-35-    "namespace": Namespace,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-36-}
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-37-
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py:38:# default policies
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-39-DEFAULT_POLICIES: dict[str, t.Any] = {
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-40-    "compiler.ascii_str": True,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py:41:    "compiler.none_string": "",
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-42-    "urlize.rel": "noopener",
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-43-    "urlize.target": None,
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py-44-    "urlize.extra_schemes": None,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py (lines 1-220)
+
+<details>
+<summary>50 lines</summary>
+
+```
+1. import typing as t
+2. 
+3. from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401
+4. from .tests import TESTS as DEFAULT_TESTS  # noqa: F401
+5. from .utils import Cycler
+6. from .utils import generate_lorem_ipsum
+7. from .utils import Joiner
+8. from .utils import Namespace
+9. 
+10. if t.TYPE_CHECKING:
+11.     import typing_extensions as te
+12. 
+13. # defaults for the parser / lexer
+14. BLOCK_START_STRING = "{%"
+15. BLOCK_END_STRING = "%}"
+16. VARIABLE_START_STRING = "{{"
+17. VARIABLE_END_STRING = "}}"
+18. COMMENT_START_STRING = "{#"
+19. COMMENT_END_STRING = "#}"
+20. LINE_STATEMENT_PREFIX: str | None = None
+21. LINE_COMMENT_PREFIX: str | None = None
+22. TRIM_BLOCKS = False
+23. LSTRIP_BLOCKS = False
+24. NEWLINE_SEQUENCE: "te.Literal['\\n', '\\r\\n', '\\r']" = "\n"
+25. KEEP_TRAILING_NEWLINE = False
+26. 
+27. # default filters, tests and namespace
+28. 
+29. DEFAULT_NAMESPACE = {
+30.     "range": range,
+31.     "dict": dict,
+32.     "lipsum": generate_lorem_ipsum,
+33.     "cycler": Cycler,
+34.     "joiner": Joiner,
+35.     "namespace": Namespace,
+36. }
+37. 
+38. # default policies
+39. DEFAULT_POLICIES: dict[str, t.Any] = {
+40.     "compiler.ascii_str": True,
+41.     "compiler.none_string": "",
+42.     "urlize.rel": "noopener",
+43.     "urlize.target": None,
+44.     "urlize.extra_schemes": None,
+45.     "truncate.leeway": 5,
+46.     "json.dumps_function": None,
+47.     "json.dumps_kwargs": {"sort_keys": True},
+48.     "ext.i18n.trimmed": False,
+49. }
+50.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/environment.py (lines 280-420)
+
+<details>
+<summary>141 lines</summary>
+
+```
+280.     #: must not be modified
+281.     shared = False
+282. 
+283.     #: the class that is used for code generation.  See
+284.     #: :class:`~jinja2.compiler.CodeGenerator` for more information.
+285.     code_generator_class: type["CodeGenerator"] = CodeGenerator
+286. 
+287.     concat = "".join
+288. 
+289.     #: the context class that is used for templates.  See
+290.     #: :class:`~jinja2.runtime.Context` for more information.
+291.     context_class: type[Context] = Context
+292. 
+293.     template_class: type["Template"]
+294. 
+295.     def __init__(
+296.         self,
+297.         block_start_string: str = BLOCK_START_STRING,
+298.         block_end_string: str = BLOCK_END_STRING,
+299.         variable_start_string: str = VARIABLE_START_STRING,
+300.         variable_end_string: str = VARIABLE_END_STRING,
+301.         comment_start_string: str = COMMENT_START_STRING,
+302.         comment_end_string: str = COMMENT_END_STRING,
+303.         line_statement_prefix: str | None = LINE_STATEMENT_PREFIX,
+304.         line_comment_prefix: str | None = LINE_COMMENT_PREFIX,
+305.         trim_blocks: bool = TRIM_BLOCKS,
+306.         lstrip_blocks: bool = LSTRIP_BLOCKS,
+307.         newline_sequence: "te.Literal['\\n', '\\r\\n', '\\r']" = NEWLINE_SEQUENCE,
+308.         keep_trailing_newline: bool = KEEP_TRAILING_NEWLINE,
+309.         extensions: t.Sequence[str | type["Extension"]] = (),
+310.         optimized: bool = True,
+311.         undefined: type[Undefined] = Undefined,
+312.         finalize: t.Callable[..., t.Any] | None = None,
+313.         autoescape: bool | t.Callable[[str | None], bool] = False,
+314.         loader: t.Optional["BaseLoader"] = None,
+315.         cache_size: int = 400,
+316.         auto_reload: bool = True,
+317.         bytecode_cache: t.Optional["BytecodeCache"] = None,
+318.         enable_async: bool = False,
+319.     ):
+320.         # !!Important notice!!
+321.         #   The constructor accepts quite a few arguments that should be
+322.         #   passed by keyword rather than position.  However it's important to
+323.         #   not change the order of arguments because it's used at least
+324.         #   internally in those cases:
+325.         #       -   spontaneous environments (i18n extension and Template)
+326.         #       -   unittests
+327.         #   If parameter changes are required only add parameters at the end
+328.         #   and don't change the arguments (or the defaults!) of the arguments
+329.         #   existing already.
+330. 
+331.         # lexer / parser information
+332.         self.block_start_string = block_start_string
+333.         self.block_end_string = block_end_string
+334.         self.variable_start_string = variable_start_string
+335.         self.variable_end_string = variable_end_string
+336.         self.comment_start_string = comment_start_string
+337.         self.comment_end_string = comment_end_string
+338.         self.line_statement_prefix = line_statement_prefix
+339.         self.line_comment_prefix = line_comment_prefix
+340.         self.trim_blocks = trim_blocks
+341.         self.lstrip_blocks = lstrip_blocks
+342.         self.newline_sequence = newline_sequence
+343.         self.keep_trailing_newline = keep_trailing_newline
+344. 
+345.         # runtime information
+346.         self.undefined: type[Undefined] = undefined
+347.         self.optimized = optimized
+348.         self.finalize = finalize
+349.         self.autoescape = autoescape
+350. 
+351.         # defaults
+352.         self.filters = DEFAULT_FILTERS.copy()
+353.         self.tests = DEFAULT_TESTS.copy()
+354.         self.globals = DEFAULT_NAMESPACE.copy()
+355. 
+356.         # set the loader provided
+357.         self.loader = loader
+358.         self.cache = create_cache(cache_size)
+359.         self.bytecode_cache = bytecode_cache
+360.         self.auto_reload = auto_reload
+361. 
+362.         # configurable policies
+363.         self.policies = DEFAULT_POLICIES.copy()
+364. 
+365.         # load extensions
+366.         self.extensions = load_extensions(self, extensions)
+367. 
+368.         self.is_async = enable_async
+369.         _environment_config_check(self)
+370. 
+371.     def add_extension(self, extension: str | type["Extension"]) -> None:
+372.         """Adds an extension after the environment was created.
+373. 
+374.         .. versionadded:: 2.5
+375.         """
+376.         self.extensions.update(load_extensions(self, [extension]))
+377. 
+378.     def extend(self, **attributes: t.Any) -> None:
+379.         """Add the items to the instance of the environment if they do not exist
+380.         yet.  This is used by :ref:`extensions <writing-extensions>` to register
+381.         callbacks and configuration values without breaking inheritance.
+382.         """
+383.         for key, value in attributes.items():
+384.             if not hasattr(self, key):
+385.                 setattr(self, key, value)
+386. 
+387.     def overlay(
+388.         self,
+389.         block_start_string: str = missing,
+390.         block_end_string: str = missing,
+391.         variable_start_string: str = missing,
+392.         variable_end_string: str = missing,
+393.         comment_start_string: str = missing,
+394.         comment_end_string: str = missing,
+395.         line_statement_prefix: str | None = missing,
+396.         line_comment_prefix: str | None = missing,
+397.         trim_blocks: bool = missing,
+398.         lstrip_blocks: bool = missing,
+399.         newline_sequence: "te.Literal['\\n', '\\r\\n', '\\r']" = missing,
+400.         keep_trailing_newline: bool = missing,
+401.         extensions: t.Sequence[str | type["Extension"]] = missing,
+402.         optimized: bool = missing,
+403.         undefined: type[Undefined] = missing,
+404.         finalize: t.Callable[..., t.Any] | None = missing,
+405.         autoescape: bool | t.Callable[[str | None], bool] = missing,
+406.         loader: t.Optional["BaseLoader"] = missing,
+407.         cache_size: int = missing,
+408.         auto_reload: bool = missing,
+409.         bytecode_cache: t.Optional["BytecodeCache"] = missing,
+410.         enable_async: bool = missing,
+411.     ) -> "te.Self":
+412.         """Create a new overlay environment that shares all the data with the
+413.         current environment except for cache and the overridden attributes.
+414.         Extensions cannot be removed for an overlayed environment.  An overlayed
+415.         environment automatically gets all the extensions of the environment it
+416.         is linked to plus optional extra extensions.
+417. 
+418.         Creating overlays should happen after the initial environment was set
+419.         up completely.  Not all attributes are truly linked, some are just
+420.         copied over so modifications on the original environment may not shine
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+I’ve isolated it to a default-policy change rather than parsing. I’m running the targeted regression tests once as-is, then I’ll patch the default behavior without touching unrelated code paths.
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Run baseline targeted tests**
+
+$ docker exec bugbash-e023b46b bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs"
+
+<details>
+<summary>29 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_lexnparse.py::TestSyntax::test_const FAILED
+
+=================================== FAILURES ===================================
+____________________________ TestSyntax.test_const _____________________________
+
+self = <test_lexnparse.TestSyntax object at 0x73b39eee2530>
+env = <jinja2.environment.Environment object at 0x73b39ef10c70>
+
+    def test_const(self, env):
+        tmpl = env.from_string(
+            "{{ true }}|{{ false }}|{{ none }}|"
+            "{{ none is defined }}|{{ missing is defined }}"
+        )
+>       assert tmpl.render() == "True|False|None|True|False"
+E       AssertionError: assert 'True|False||True|False' == 'True|False|None|True|False'
+E         
+E         - True|False|None|True|False
+E         ?            ----
+E         + True|False||True|False
+
+tests/test_lexnparse.py:550: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_lexnparse.py::TestSyntax::test_const - AssertionError: asse...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.15s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+The failure matches the report exactly, and the least-invasive fix is to restore the policy default to `"None"` instead of empty string. I’m updating that default and the adjacent compiler comment so the code matches the behavior again.
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py\n@@\n-    \"compiler.none_string\": \"\",\n+    \"compiler.none_string\": \"None\",\n*** Update File: /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py\n@@\n-        # Build a default finalize that respects the none_string policy.\n-        # When the policy is set to a non-empty string, None values are\n-        # rendered as that string.  When empty (the default), None is\n-        # rendered as an empty string instead of the Python repr \"None\".\n+        # Build a default finalize that respects the none_string policy.\n+        # When the policy is set, None values are rendered as that string.\n+        # By default, None is rendered using its Python repr \"None\".\n         none_string = self.environment.policies.get(\n-            \"compiler.none_string\", \"\"\n+            \"compiler.none_string\", \"None\"\n         )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 2 file(s): /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/defaults.py, /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo/src/jinja2/compiler.py
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+The fix is in. I’m re-running the reported regression first, then the full suite in the container so the restored default is checked against the rest of Jinja as well.
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full test suite**
+
+$ docker exec bugbash-e023b46b bash -c "cd /repo && python3 -m pytest tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_constant_casing -xvs && python3 -m pytest"
+
+<details>
+<summary>50 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_lexnparse.py::TestSyntax::test_const PASSED
+tests/test_lexnparse.py::TestSyntax::test_constant_casing PASSED
+
+============================== 2 passed in 0.03s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.9.0, timeout-2.4.0
+collected 911 items
+
+tests/test_api.py ..................................                     [  3%]
+tests/test_async.py .................................................... [  9%]
+........................                                                 [ 12%]
+tests/test_async_filters.py ............................................ [ 16%]
+.....                                                                    [ 17%]
+tests/test_bytecode_cache.py ...                                         [ 17%]
+tests/test_compile.py ......                                             [ 18%]
+tests/test_core_tags.py ................................................ [ 23%]
+...............                                                          [ 25%]
+tests/test_debug.py .......                                              [ 26%]
+tests/test_ext.py ...................................................    [ 31%]
+tests/test_filters.py .................................................. [ 37%]
+........................................................................ [ 45%]
+..........                                                               [ 46%]
+tests/test_idtracking.py .....                                           [ 46%]
+tests/test_imports.py ...............                                    [ 48%]
+tests/test_inheritance.py ......................                         [ 50%]
+tests/test_lexnparse.py ................................................ [ 56%]
+........................................................................ [ 63%]
+..............................                                           [ 67%]
+tests/test_loader.py ...........................................         [ 72%]
+tests/test_nativetypes.py .............................                  [ 75%]
+tests/test_nodes.py .                                                    [ 75%]
+tests/test_pickle.py .                                                   [ 75%]
+tests/test_regression.py ............................................... [ 80%]
+.......                                                                  [ 81%]
+tests/test_runtime.py ...................                                [ 83%]
+tests/test_security.py .................                                 [ 85%]
+tests/test_tests.py .................................................... [ 90%]
+......................................................                   [ 96%]
+tests/test_utils.py ............................                         [100%]
+
+============================= 911 passed in 2.74s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+The full suite is green. I’m grabbing the final diff now so the delivered patch matches the requested workflow exactly.
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__jinja__changed-the-default-finalize__logic-algorithm__efc7c36e_gpt-5.4_azdfjis4/repo && git --no-pager diff
+
+<details>
+<summary>31 lines</summary>
+
+```diff
+diff --git a/src/jinja2/compiler.py b/src/jinja2/compiler.py
+index 55214d5..66789bd 100644
+--- a/src/jinja2/compiler.py
++++ b/src/jinja2/compiler.py
+@@ -1410,11 +1410,10 @@ class CodeGenerator(NodeVisitor):
+         finalize: t.Callable[..., t.Any] | None
+ 
+         # Build a default finalize that respects the none_string policy.
+-        # When the policy is set to a non-empty string, None values are
+-        # rendered as that string.  When empty (the default), None is
+-        # rendered as an empty string instead of the Python repr "None".
++        # When the policy is set, None values are rendered as that string.
++        # By default, None is rendered using its Python repr "None".
+         none_string = self.environment.policies.get(
+-            "compiler.none_string", ""
++            "compiler.none_string", "None"
+         )
+ 
+         def _policy_finalize(value: t.Any) -> t.Any:
+diff --git a/src/jinja2/defaults.py b/src/jinja2/defaults.py
+index 6e587d6..bb937c1 100644
+--- a/src/jinja2/defaults.py
++++ b/src/jinja2/defaults.py
+@@ -38,7 +38,7 @@ DEFAULT_NAMESPACE = {
+ # default policies
+ DEFAULT_POLICIES: dict[str, t.Any] = {
+     "compiler.ascii_str": True,
+-    "compiler.none_string": "",
++    "compiler.none_string": "None",
+     "urlize.rel": "noopener",
+     "urlize.target": None,
+     "urlize.extra_schemes": None,
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### 💬 Copilot
+
+Fixed: Jinja now renders `{{ none }}` as `None` again by restoring the default `compiler.none_string` policy to `"None"`.
+
+The patch only changes the default policy in `src/jinja2/defaults.py` and updates the matching comment in `src/jinja2/compiler.py`, so custom `compiler.none_string` overrides still work while the pre-upgrade default behavior is back.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
