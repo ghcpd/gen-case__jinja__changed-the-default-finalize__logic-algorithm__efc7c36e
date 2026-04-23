@@ -38,7 +38,7 @@ DEFAULT_NAMESPACE = {
 # default policies
 DEFAULT_POLICIES: dict[str, t.Any] = {
     "compiler.ascii_str": True,
-    "compiler.none_string": "",
+    "compiler.none_string": "None",
     "urlize.rel": "noopener",
     "urlize.target": None,
     "urlize.extra_schemes": None,
